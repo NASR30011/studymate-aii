@@ -1,0 +1,6 @@
+{
+  "name": "StudyMate AI",
+  "description": "An academic study workspace for university students to organize lecture materials, generate summaries, practice quizzes, flip flashcards, and track progress.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

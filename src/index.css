@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Cairo", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", "Cairo", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #060A15;
+  --color-navy-900: #080D1B;
+  --color-navy-850: #0C1326;
+  --color-navy-800: #10192E;
+  --color-navy-750: #14203B;
+  --color-navy-700: #1A2847;
+
+  --color-accent-blue: #4F7DF3;
+  --color-accent-blue-hover: #3D6BE6;
+  --color-accent-violet: #8166F5;
+  --color-accent-violet-soft: #A08BF8;
+}
+
+@layer base {
+  html {
+    background-color: #080D1B;
+    color: #E6ECF8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body { line-height: 1.65; }
+  :where(:lang(ar)) { letter-spacing: 0 !important; line-height: 1.8; }
+  :where(bdi, [dir="auto"]) { unicode-bidi: isolate; }
+  [dir="rtl"] { letter-spacing: normal !important; }
+  [dir="rtl"] :where(.tracking-tighter, .tracking-tight, .tracking-normal, .tracking-wide, .tracking-wider, .tracking-widest) { letter-spacing: 0 !important; }
+  [dir="rtl"] .tabular-nums { direction: ltr; unicode-bidi: isolate; }
+  [dir="rtl"] table { text-align: start; }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Custom subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080D1B;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1E2C4D;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2C3E69;
+  }
+}
+
+/* 3D Flashcard flip utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Subtle page entrance animation respecting reduced motion */
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-in {
+  animation: viewFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-view-in {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
